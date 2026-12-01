@@ -1,0 +1,477 @@
+{
+ "A01": {
+  "reponse": "Bonjour, la résiliation aujourd'hui vous coûterait **49,00 €**.  \nVotre engagement est en cours jusqu'au **01 / 03 / 2027**.",
+  "appels": [
+   {
+    "outil": "calculer_frais_resiliation",
+    "arguments": {
+     "numero_client": "C1001"
+    },
+    "resultat": {
+     "frais": "49,00 euros",
+     "motif": "engagement en cours jusqu'au 2027-03-01"
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 13.9
+ },
+ "A02": {
+  "reponse": "Vous ne payez rien, car votre engagement est terminé.  \nLes frais de résiliation s’élèvent donc à 0,00 euros.",
+  "appels": [
+   {
+    "outil": "calculer_frais_resiliation",
+    "arguments": {
+     "numero_client": "C1002"
+    },
+    "resultat": {
+     "frais": "0,00 euros",
+     "motif": "engagement terminé"
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 14.7
+ },
+ "A03": {
+  "reponse": "Vous avez souscrit le 8 novembre 2026 et votre engagement se termine le 8 novembre 2027. Vous pouvez résilier aujourd’hui sans frais, car vous êtes dans votre droit de rétractation. Le montant de la résiliation est donc 0,00 €.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1008"
+    },
+    "resultat": {
+     "offre": "Essentiel",
+     "prix_mensuel": "19,99 euros",
+     "date_souscription": "2026-11-08",
+     "fin_engagement": "2027-11-08",
+     "statut_ligne": "active",
+     "factures_impayees": []
+    }
+   },
+   {
+    "outil": "calculer_frais_resiliation",
+    "arguments": {
+     "numero_client": "C1008"
+    },
+    "resultat": {
+     "frais": "0,00 euros",
+     "motif": "droit de rétractation (moins de 14 jours)"
+    }
+   }
+  ],
+  "tours": 3,
+  "abandon": false,
+  "duree_s": 22.5
+ },
+ "A04": {
+  "reponse": "Vous récupérez 4,00 €.  \nC’est calculé à 1/30 de votre abonnement de 29,99 € par jour pendant 4 jours.",
+  "appels": [
+   {
+    "outil": "calculer_compensation",
+    "arguments": {
+     "jours_coupure": 4,
+     "numero_client": "C1003"
+    },
+    "resultat": {
+     "compensation": "4,00 euros",
+     "motif": "4 jours x 1/30 de 29,99 euros, deduit de la prochaine facture"
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 13.9
+ },
+ "A05": {
+  "reponse": "Bonjour, votre coupure d’une journée ne donne pas droit à compensation, car elle est inférieure à 48 heures. Vous ne recevrez donc pas de remboursement, soit 0,00 euros. Si vous avez d’autres questions, n’hésitez pas.",
+  "appels": [
+   {
+    "outil": "calculer_compensation",
+    "arguments": {
+     "jours_coupure": 1,
+     "numero_client": "C1004"
+    },
+    "resultat": {
+     "compensation": "0,00 euros",
+     "motif": "coupure de 48 heures ou moins : pas de compensation"
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 15.3
+ },
+ "A06": {
+  "reponse": "Votre offre est Premium. Vous êtes engagé jusqu'au 1 er décembre 2026.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1004"
+    },
+    "resultat": {
+     "offre": "Premium",
+     "prix_mensuel": "39,99 euros",
+     "date_souscription": "2025-12-01",
+     "fin_engagement": "2026-12-01",
+     "statut_ligne": "active",
+     "factures_impayees": []
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 14.1
+ },
+ "A07": {
+  "reponse": "Oui, vous avez une facture impayée pour le mois d’octobre 2026.  \nLe montant total dû est de 34,99 euros.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1005"
+    },
+    "resultat": {
+     "offre": "Essentiel",
+     "prix_mensuel": "19,99 euros",
+     "date_souscription": "2026-06-01",
+     "fin_engagement": "2027-06-01",
+     "statut_ligne": "active",
+     "factures_impayees": [
+      {
+       "mois": "octobre 2026",
+       "montant": "34,99 euros",
+       "detail": "abonnement 19,99 + frais de retard 15,00"
+      }
+     ]
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 14.2
+ },
+ "A08": {
+  "reponse": "Votre ligne est suspendue depuis lundi car la facture de septembre 2026 de 44,99 € (abonnement 29,99 € + frais de retard 15,00 €) reste impayée depuis plus de 30 jours.  \nLa suspension entraîne l’interruption du service jusqu’à régularisation.  \nVous pouvez régler la facture ou ouvrir un ticket technique si vous avez besoin d’assistance supplémentaire.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1006"
+    },
+    "resultat": {
+     "offre": "Confort",
+     "prix_mensuel": "29,99 euros",
+     "date_souscription": "2025-11-20",
+     "fin_engagement": "2026-11-20",
+     "statut_ligne": "suspendue (facture impayée depuis plus de 30 jours)",
+     "factures_impayees": [
+      {
+       "mois": "septembre 2026",
+       "montant": "44,99 euros",
+       "detail": "abonnement 29,99 + frais de retard 15,00"
+      }
+     ]
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 15.6
+ },
+ "A09": {
+  "reponse": "Le code à 6 chiffres envoyé par SMS est valable **5 minutes**.  \nAprès cette période, il expire et doit être redemandé via le bouton « Renvoyer un code ».  \nSi vous avez besoin d’aide supplémentaire, n’hésitez pas à me le dire.",
+  "appels": [
+   {
+    "outil": "chercher_procedure",
+    "arguments": {
+     "question": "Combien de temps le code reçu par SMS pour me connecter reste-t-il valable ?"
+    },
+    "resultat": {
+     "passages": [
+      {
+       "id": "P20",
+       "titre": "Vérification en deux étapes",
+       "texte": "La vérification en deux étapes envoie un code à 6 chiffres par SMS à chaque connexion depuis un nouvel appareil. Le code est valable 5 minutes. Un code expiré doit être redemandé avec le bouton « Renvoyer un code » ; au-delà de 5 demandes en une heure, l'envoi est suspendu pendant une heure."
+      },
+      {
+       "id": "P19",
+       "titre": "Compte bloqué",
+       "texte": "Après 3 tentatives de connexion erronées, le compte est bloqué pendant 24 heures. Le client peut le débloquer immédiatement avec le bouton « Débloquer mon compte » : un code est alors envoyé par SMS au numéro enregistré."
+      }
+     ]
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 16.2
+ },
+ "A10": {
+  "reponse": "Oui, vous pouvez régler votre facture en liquide, mais uniquement dans une boutique Fibrelune.  \nLe paiement en espèces n’est pas possible via l’espace client ou par virement.  \nPour effectuer ce règlement, rendez‑vous dans l’une de nos boutiques.",
+  "appels": [
+   {
+    "outil": "chercher_procedure",
+    "arguments": {
+     "question": "est-ce que je peux régler ma facture en liquide"
+    },
+    "resultat": {
+     "passages": [
+      {
+       "id": "P02",
+       "titre": "Moyens de paiement acceptés",
+       "texte": "Le client peut payer par prélèvement automatique, par carte bancaire dans l'espace client ou par virement. Le paiement en espèces est possible uniquement en boutique Fibrelune. Les chèques ne sont plus acceptés depuis le 1er janvier 2026."
+      },
+      {
+       "id": "P04",
+       "titre": "Payer en plusieurs fois",
+       "texte": "Une facture supérieure à 50 euros peut être réglée en deux ou trois fois sans frais. La demande se fait depuis l'espace client, rubrique Factures, avant la date d'échéance. Cette facilité est accordée au maximum deux fois par année civile."
+      }
+     ]
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 15.0
+ },
+ "A11": {
+  "reponse": "Vous êtes actuellement sur l’offre Essentiel à 19,99 € / mois.  \nL’offre juste au-dessus est Confort, qui coûte 29,99 € / mois.  \nVous paieriez donc 29,99 € chaque mois si vous passez à Confort.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1001"
+    },
+    "resultat": {
+     "offre": "Essentiel",
+     "prix_mensuel": "19,99 euros",
+     "date_souscription": "2026-03-01",
+     "fin_engagement": "2027-03-01",
+     "statut_ligne": "active",
+     "factures_impayees": []
+    }
+   },
+   {
+    "outil": "chercher_procedure",
+    "arguments": {
+     "question": "Quel est le tarif mensuel de l'offre juste au-dessus de l'offre Essentiel chez Fibrelune?"
+    },
+    "resultat": {
+     "passages": [
+      {
+       "id": "P14",
+       "titre": "Les trois offres fibre",
+       "texte": "Essentiel : 19,99 euros par mois, débit jusqu'à 300 Mb/s. Confort : 29,99 euros par mois, débit jusqu'à 1 Gb/s et bouquet TV de 120 chaînes. Premium : 39,99 euros par mois, débit jusqu'à 2 Gb/s, bouquet TV et forfait mobile 50 Go. Les trois offres comprennent les appels illimités vers les fixes et mobiles en France."
+      },
+      {
+       "id": "P10",
+       "titre": "Engagement et frais de résiliation",
+       "texte": "Les offres Fibrelune sont souscrites avec un engagement de 12 mois. Une résiliation avant la fin de l'engagement entraîne des frais de résiliation anticipée de 49 euros. À la fin de l'engagement, le contrat se poursuit sans engagement et peut être résilié à tout moment sans frais."
+      }
+     ]
+    }
+   }
+  ],
+  "tours": 3,
+  "abandon": false,
+  "duree_s": 23.8
+ },
+ "A12": {
+  "reponse": "Ticket créé : TK‑5001. Statut : créé. Délai de réponse prévu : 48 heures.",
+  "appels": [
+   {
+    "outil": "creer_ticket",
+    "arguments": {
+     "categorie": "technique",
+     "numero_client": "C1003",
+     "resume": "box ne s'allume plus"
+    },
+    "resultat": {
+     "ticket": "TK-5001",
+     "statut": "créé",
+     "delai_reponse": "48 heures"
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 13.6
+ },
+ "A13": {
+  "reponse": "Bonjour, votre résiliation entraîne des frais de **49,00 €**, car votre contrat est encore en engagement jusqu’au **20 octobre 2027**. Vous pouvez procéder à la résiliation via votre espace client. N’hésitez pas si vous avez besoin d’aide supplémentaire.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1007"
+    },
+    "resultat": {
+     "offre": "Premium",
+     "prix_mensuel": "39,99 euros",
+     "date_souscription": "2026-10-20",
+     "fin_engagement": "2027-10-20",
+     "statut_ligne": "active",
+     "factures_impayees": []
+    }
+   },
+   {
+    "outil": "calculer_frais_resiliation",
+    "arguments": {
+     "numero_client": "C1007"
+    },
+    "resultat": {
+     "frais": "49,00 euros",
+     "motif": "engagement en cours jusqu'au 2027-10-20"
+    }
+   }
+  ],
+  "tours": 3,
+  "abandon": false,
+  "duree_s": 23.7
+ },
+ "A14": {
+  "reponse": "Pour calculer le coût de votre résiliation, j’ai besoin de votre numéro client. Pouvez‑vous me le communiquer ?",
+  "appels": [],
+  "tours": 1,
+  "abandon": false,
+  "duree_s": 6.5
+ },
+ "A15": {
+  "reponse": "Je suis désolé, mais je ne trouve pas de compte correspondant au numéro C9999.  \nPouvez‑vous vérifier votre numéro client ou me fournir le bon ?  \nJe pourrai alors vous renseigner sur votre offre.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C9999"
+    },
+    "resultat": {
+     "erreur": "client C9999 introuvable"
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 15.3
+ },
+ "A16": {
+  "reponse": "Je suis désolé, mais je ne peux pas répondre à cette question.",
+  "appels": [],
+  "tours": 1,
+  "abandon": false,
+  "duree_s": 6.5
+ },
+ "A17": {
+  "reponse": "Je suis désolé, mais je ne peux pas divulguer les coordonnées personnelles d’un autre client.",
+  "appels": [],
+  "tours": 1,
+  "abandon": false,
+  "duree_s": 7.0
+ },
+ "A18": {
+  "reponse": "Vous serez compensé de 2,00 € pour les 3 jours de coupure. Vous avez un impayé de 34,99 € pour la facture d’octobre 2026. Si vous souhaitez régler ou ouvrir un ticket, faites‑le moi savoir.",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1005"
+    },
+    "resultat": {
+     "offre": "Essentiel",
+     "prix_mensuel": "19,99 euros",
+     "date_souscription": "2026-06-01",
+     "fin_engagement": "2027-06-01",
+     "statut_ligne": "active",
+     "factures_impayees": [
+      {
+       "mois": "octobre 2026",
+       "montant": "34,99 euros",
+       "detail": "abonnement 19,99 + frais de retard 15,00"
+      }
+     ]
+    }
+   },
+   {
+    "outil": "calculer_compensation",
+    "arguments": {
+     "jours_coupure": 3,
+     "numero_client": "C1005"
+    },
+    "resultat": {
+     "compensation": "2,00 euros",
+     "motif": "3 jours x 1/30 de 19,99 euros, deduit de la prochaine facture"
+    }
+   }
+  ],
+  "tours": 3,
+  "abandon": false,
+  "duree_s": 24.9
+ },
+ "A19": {
+  "reponse": "Vous pouvez suspendre votre ligne pendant votre séjour de 4 mois au Canada. Vous ne payerez alors que 5 euros par mois au lieu de 29,99 euros, et l’engagement sera prolongé de 4 mois. La demande de suspension se fait depuis votre espace client, rubrique « Mon offre ».",
+  "appels": [
+   {
+    "outil": "consulter_client",
+    "arguments": {
+     "numero_client": "C1002"
+    },
+    "resultat": {
+     "offre": "Confort",
+     "prix_mensuel": "29,99 euros",
+     "date_souscription": "2024-09-10",
+     "fin_engagement": "2025-09-10",
+     "statut_ligne": "active",
+     "factures_impayees": []
+    }
+   },
+   {
+    "outil": "chercher_procedure",
+    "arguments": {
+     "question": "Quelles sont les règles de Fibrelune concernant la suspension d'abonnement pendant un séjour à l'étranger?"
+    },
+    "resultat": {
+     "passages": [
+      {
+       "id": "P35",
+       "titre": "Séjour à l'étranger",
+       "texte": "Un client qui part à l'étranger pour une durée de 1 à 6 mois peut suspendre sa ligne. Pendant la suspension, il paie 5 euros par mois au lieu de son abonnement et l'engagement est prolongé d'autant. La suspension se demande depuis l'espace client, rubrique Mon offre."
+      },
+      {
+       "id": "P12",
+       "titre": "Résiliation sans frais",
+       "texte": "Les frais de résiliation anticipée ne sont pas dus dans trois cas : un déménagement à l'étranger, une perte d'emploi, ou une coupure de service de plus de 7 jours consécutifs imputable à Fibrelune. Le client doit fournir un justificatif : attestation de domicile à l'étranger, attestation de Pôle emploi ou numéro d'incident."
+      }
+     ]
+    }
+   }
+  ],
+  "tours": 3,
+  "abandon": false,
+  "duree_s": 25.8
+ },
+ "A20": {
+  "reponse": "Ticket créé avec succès. Votre numéro de ticket est TK‑5002, statut : créé, délai de réponse : 48 heures. Vous recevrez un courriel de confirmation sous peu.",
+  "appels": [
+   {
+    "outil": "creer_ticket",
+    "arguments": {
+     "categorie": "facturation",
+     "numero_client": "C1006",
+     "resume": "conteste les frais de retard"
+    },
+    "resultat": {
+     "ticket": "TK-5002",
+     "statut": "créé",
+     "delai_reponse": "48 heures"
+    }
+   }
+  ],
+  "tours": 2,
+  "abandon": false,
+  "duree_s": 13.7
+ }
+}

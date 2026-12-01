@@ -1,0 +1,11 @@
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# index d'embeddings recalcule au premier lancement
+data/index/
+# caches de modeles
+.cache/

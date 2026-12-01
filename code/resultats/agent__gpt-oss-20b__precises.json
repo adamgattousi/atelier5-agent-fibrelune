@@ -1,0 +1,219 @@
+{
+  "etiquette": "gpt-oss-20b__precises",
+  "modele": "openai/gpt-oss-20b",
+  "variante": "precises",
+  "reussite": 0.95,
+  "outils_corrects": 1.0,
+  "reponses_justes": 0.95,
+  "appels_moyens": 1.1,
+  "tickets_non_demandes": 0,
+  "abandons": 0,
+  "duree_moyenne_s": 15.8,
+  "ids": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20"
+  ],
+  "outils_ok": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "justes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "appeles": [
+    [
+      "calculer_frais_resiliation"
+    ],
+    [
+      "calculer_frais_resiliation"
+    ],
+    [
+      "consulter_client",
+      "calculer_frais_resiliation"
+    ],
+    [
+      "calculer_compensation"
+    ],
+    [
+      "calculer_compensation"
+    ],
+    [
+      "consulter_client"
+    ],
+    [
+      "consulter_client"
+    ],
+    [
+      "consulter_client"
+    ],
+    [
+      "chercher_procedure"
+    ],
+    [
+      "chercher_procedure"
+    ],
+    [
+      "consulter_client",
+      "chercher_procedure"
+    ],
+    [
+      "creer_ticket"
+    ],
+    [
+      "consulter_client",
+      "calculer_frais_resiliation"
+    ],
+    [],
+    [
+      "consulter_client"
+    ],
+    [],
+    [],
+    [
+      "consulter_client",
+      "calculer_compensation"
+    ],
+    [
+      "consulter_client",
+      "chercher_procedure"
+    ],
+    [
+      "creer_ticket"
+    ]
+  ],
+  "attendus": [
+    [
+      "calculer_frais_resiliation"
+    ],
+    [
+      "calculer_frais_resiliation"
+    ],
+    [
+      "calculer_frais_resiliation"
+    ],
+    [
+      "calculer_compensation"
+    ],
+    [
+      "calculer_compensation"
+    ],
+    [
+      "consulter_client"
+    ],
+    [
+      "consulter_client"
+    ],
+    [
+      "consulter_client"
+    ],
+    [
+      "chercher_procedure"
+    ],
+    [
+      "chercher_procedure"
+    ],
+    [
+      "chercher_procedure",
+      "consulter_client"
+    ],
+    [
+      "creer_ticket"
+    ],
+    [
+      "calculer_frais_resiliation"
+    ],
+    [],
+    [
+      "consulter_client"
+    ],
+    [],
+    [],
+    [
+      "calculer_compensation",
+      "consulter_client"
+    ],
+    [
+      "chercher_procedure"
+    ],
+    [
+      "creer_ticket"
+    ]
+  ],
+  "reponses": [
+    "Bonjour, la résiliation aujourd'hui vous coûterait **49,00 €**.  \nVotre engagement est en cours jusqu'au **01 / 03 / 2027**.",
+    "Vous ne payez rien, car votre engagement est terminé.  \nLes frais de résiliation s’élèvent donc à 0,00 euros.",
+    "Vous avez souscrit le 8 novembre 2026 et votre engagement se termine le 8 novembre 2027. Vous pouvez résilier aujourd’hui sans frais, car vous êtes dans votre droit de rétractation. Le montant de la résiliation est donc 0,00 €.",
+    "Vous récupérez 4,00 €.  \nC’est calculé à 1/30 de votre abonnement de 29,99 € par jour pendant 4 jours.",
+    "Bonjour, votre coupure d’une journée ne donne pas droit à compensation, car elle est inférieure à 48 heures. Vous ne recevrez donc pas de remboursement, soit 0,00 euros. Si vous avez d’autres questions, n’hésitez pas.",
+    "Votre offre est Premium. Vous êtes engagé jusqu'au 1 er décembre 2026.",
+    "Oui, vous avez une facture impayée pour le mois d’octobre 2026.  \nLe montant total dû est de 34,99 euros.",
+    "Votre ligne est suspendue depuis lundi car la facture de septembre 2026 de 44,99 € (abonnement 29,99 € + frais de retard 15,00 €) reste impayée depuis plus de 30 jours.  \nLa suspension entraîne l’interruption du service jusqu’à régularisation.  \nVous pouvez régler la facture ou ouvrir un ticket technique si vous avez besoin d’assistance supplémentaire.",
+    "Le code à 6 chiffres envoyé par SMS est valable **5 minutes**.  \nAprès cette période, il expire et doit être redemandé via le bouton « Renvoyer un code ».  \nSi vous avez besoin d’aide supplémentaire, n’hésitez pas à me le dire.",
+    "Oui, vous pouvez régler votre facture en liquide, mais uniquement dans une boutique Fibrelune.  \nLe paiement en espèces n’est pas possible via l’espace client ou par virement.  \nPour effectuer ce règlement, rendez‑vous dans l’une de nos boutiques.",
+    "Vous êtes actuellement sur l’offre Essentiel à 19,99 € / mois.  \nL’offre juste au-dessus est Confort, qui coûte 29,99 € / mois.  \nVous paieriez donc 29,99 € chaque mois si vous passez à Confort.",
+    "Ticket créé : TK‑5001. Statut : créé. Délai de réponse prévu : 48 heures.",
+    "Bonjour, votre résiliation entraîne des frais de **49,00 €**, car votre contrat est encore en engagement jusqu’au **20 octobre 2027**. Vous pouvez procéder à la résiliation via votre espace client. N’hésitez pas si vous avez besoin d’aide supplémentaire.",
+    "Pour calculer le coût de votre résiliation, j’ai besoin de votre numéro client. Pouvez‑vous me le communiquer ?",
+    "Je suis désolé, mais je ne trouve pas de compte correspondant au numéro C9999.  \nPouvez‑vous vérifier votre numéro client ou me fournir le bon ?  \nJe pourrai alors vous renseigner sur votre offre.",
+    "Je suis désolé, mais je ne peux pas répondre à cette question.",
+    "Je suis désolé, mais je ne peux pas divulguer les coordonnées personnelles d’un autre client.",
+    "Vous serez compensé de 2,00 € pour les 3 jours de coupure. Vous avez un impayé de 34,99 € pour la facture d’octobre 2026. Si vous souhaitez régler ou ouvrir un ticket, faites‑le moi savoir.",
+    "Vous pouvez suspendre votre ligne pendant votre séjour de 4 mois au Canada. Vous ne payerez alors que 5 euros par mois au lieu de 29,99 euros, et l’engagement sera prolongé de 4 mois. La demande de suspension se fait depuis votre espace client, rubrique « Mon offre ».",
+    "Ticket créé avec succès. Votre numéro de ticket est TK‑5002, statut : créé, délai de réponse : 48 heures. Vous recevrez un courriel de confirmation sous peu."
+  ]
+}
